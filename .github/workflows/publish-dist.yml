@@ -43,7 +43,9 @@ jobs:
 
       - name: Purge jsDelivr cache
         run: |
-          for f in $(find dist -type f); do
-            path="${f#dist/}"
+          # dist/ no longer exists at this point, so list the published copy
+          cd /tmp/dist-out
+          for f in $(find . -type f); do
+            path="${f#./}"
             curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@dist/${path}" || true
           done
