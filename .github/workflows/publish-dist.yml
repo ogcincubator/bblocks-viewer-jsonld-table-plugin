@@ -34,6 +34,8 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout --orphan dist-publish
           git rm -rf . > /dev/null
+          # Removing .gitignore leaves node_modules/ and dist/ untracked: delete them before adding
+          git clean -fdxq
           cp -r /tmp/dist-out/. .
           git add -A
           git commit -m "Publish dist from ${GITHUB_SHA}"
