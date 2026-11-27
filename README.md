@@ -28,6 +28,3 @@ npm test
 npm run typecheck
 npm run build   # dist/index.js plus on-demand chunks; deploy the whole directory
 ```
-
-Until jsonld-ui-utils 0.5.0 is released, tests and builds need a sibling checkout of it, built with
-`yarn build`, and `JSONLD_UI_UTILS_LOCAL=1` in the environment.
